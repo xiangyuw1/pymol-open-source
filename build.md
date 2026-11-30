@@ -32,12 +32,14 @@ MSYS_NO_PATHCONV=1 cmd.exe /c build_pymol.bat
 
 `vcpkg.exe` 在 `C:\vcpkg\vcpkg.exe`（未加入 PATH），用绝对路径调用：
 
-| 组件                | vcpkg 包         | pip 参数                           |
-| ----------------- | --------------- | -------------------------------- |
-| glTF 2.0 / GLB 导出 | `nlohmann-json` | `--config-settings json=true`    |
-| OpenVR            | `openvr`        | `--config-settings openvr=true`  |
-| VTK-m 等值面         | `vtk-m`         | `--config-settings use-vtkm=2.x` |
+| 组件                | vcpkg 包         | pip 参数                              |
+| ----------------- | --------------- | ----------------------------------- |
+| glTF 2.0 / GLB 导出 | `nlohmann-json` | `--config-settings json=true`       |
+| OpenVR            | `openvr`        | `--config-settings openvr=true`     |
+| 等值面加速（Viskores，原 VTK-m） | vcpkg 无端口，需自行编译 | `--config-settings use-viskores=1.2` |
 
 ```powershell
 C:\vcpkg\vcpkg.exe install nlohmann-json:x64-windows-static
 ```
+
+> 上游 #538 起 VTK-m 更名为 Viskores：`--use-vtkm` 已移除，传入会直接报错，改用 `--use-viskores=<版本>`。未启用时 `show surface` 会打印一行 `Viskores not available, falling back to internal implementation`，属正常回退，结果不受影响。
