@@ -128,6 +128,8 @@ const char* CFontGLUT::RenderOpenGL(const RenderInfo* info, const char* st,
       sampling = info->sampling;
 
     sampling = DIP2PIXEL(sampling);
+    if(sampling < 1)
+      sampling = 1;   /* never rasterize glyphs at zero size (scale < 100%) */
 
     if(st && (*st)) {
 

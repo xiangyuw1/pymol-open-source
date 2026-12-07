@@ -241,6 +241,12 @@ short CharacterRenderOpenGL(PyMOLGlobals * G, const RenderInfo * info, int id, s
   if (G->HaveGUI && G->ValidContext && isTextured) {
     if(info)
       sampling = (float) info->sampling;
+    else if(!isworldlabel)
+      /* Internal GUI characters (FontGLUT) were rasterized with
+         DIP2PIXEL(1) oversampling; undo that here so that applying
+         gui_text_scale below does not scale the glyph twice at
+         integral scale factors (>= 200% display scaling). */
+      sampling = rec->Fngrprnt.u.i.size > 0 ? (float) rec->Fngrprnt.u.i.size : 1.0F;
     if (isTextured) {
     /*    if(glIsTexture(texture_id)) -- BAD -- impacts performance */
       float *v, v0[3];
